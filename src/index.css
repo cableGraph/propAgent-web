@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+    --color-rust-50: #fcf6f4;
+    --color-rust-100: #f8ebe7;
+    --color-rust-200: #f0d5ce;
+    --color-rust-300: #e5b6ab;
+    --color-rust-400: #d58e7f;
+    --color-rust-500: #c56b58;
+    --color-rust-600: #b1503c;
+    --color-rust-700: #943f2e;
+    --color-rust-800: #7a3528;
+    --color-rust-900: #652f24;
+    --color-rust-950: #351610;
+
+    --color-paper: #fdfcfb;
+    --color-ink: #1c1917;
+}
+
+body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
