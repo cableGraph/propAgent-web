@@ -1,0 +1,29 @@
+# ── Web framework ─────────────────────────────
+fastapi==0.115.0
+uvicorn==0.30.6
+
+# ── AI ────────────────────────────────────────
+anthropic==0.34.0
+
+# ── Database ──────────────────────────────────
+sqlalchemy==2.0.35
+psycopg2-binary==2.9.9
+
+# ── Cache / Memory ────────────────────────────
+redis==5.1.0
+
+# ── Auth ──────────────────────────────────────
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# ── SMS + WhatsApp ────────────────────────────
+twilio==9.3.3
+
+# ── Google Calendar ───────────────────────────
+google-auth==2.35.0
+google-api-python-client==2.149.0
+google-auth-httplib2==0.2.0
+
+python-dotenv==1.0.1
+pydantic==2.9.2
+httpx==0.27.2
