@@ -19,6 +19,7 @@ from handoff import (
     check_handoff_needed, is_in_handoff_mode,
     activate_handoff, deactivate_handoff, get_handoff_context
 )
+from voice import router as voice_router
 
 app = FastAPI(title="PropAgent API", version="2.0.0")
 
@@ -29,6 +30,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(voice_router)
 
 
 @app.on_event("startup")
@@ -66,7 +69,7 @@ def update_config(
     return update_realtor_config(realtor.id, updates, db)
 
 
-# ── CHAT (web widget) ─────────────────────────
+# ── CHAT ─────────────────────────────────────
 
 @app.post("/chat", response_model=ChatResponse)
 async def chat(request: ChatRequest):
@@ -74,7 +77,7 @@ async def chat(request: ChatRequest):
 
     if is_in_handoff_mode(session_id):
         return ChatResponse(
-            reply="You're currently connected with a human agent. They'll respond shortly. 🤝",
+            reply="You're connected with a human agent. They'll respond shortly.",
             session_id=session_id, action_taken="in_handoff"
         )
 
@@ -110,7 +113,7 @@ async def twilio_whatsapp(request: Request):
     return Response(content=twiml, media_type="application/xml")
 
 
-# ── HANDOFF MANAGEMENT ────────────────────────
+# ── HANDOFF ───────────────────────────────────
 
 @app.get("/handoff/{session_id}/context")
 def handoff_context(
@@ -126,7 +129,7 @@ def handoff_resume(
     realtor: RealtorDB = Depends(get_current_realtor)
 ):
     deactivate_handoff(session_id)
-    return {"status": "ok", "message": "AI agent resumed for this session."}
+    return {"status": "ok", "message": "AI agent resumed."}
 
 
 # ── N8N WEBHOOK ───────────────────────────────
